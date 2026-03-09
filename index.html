@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dosa House — Authentic South Indian Dosa Shop</title>
+  <meta name="description"
+    content="Experience the finest authentic South Indian dosas at Dosa House. Order online, book your table, and enjoy crispy golden dosas made with love." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫓</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">🫓</span>
+        Dosa House
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#book-table">Book Table</a></li>
+        <li><a href="#about">About</a></li>
+        <li>
+          <button class="cart-btn" id="cartToggle" aria-label="Open Cart">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="hero-bg.png" alt="Delicious South Indian dosa spread" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Authentic South Indian Flavors Since 1998</div>
+      <h1>Crispy, Golden<br /><span class="highlight">Dosa Magic</span></h1>
+      <p>From the sizzle of the tava to the crunch on your plate — experience handcrafted dosas, chutneys, and more made
+        fresh with love every day.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">🍽️ Explore Menu</a>
+        <a href="#book-table" class="btn btn-secondary">📅 Book a Table</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ==================== MENU ==================== -->
+  <section id="menu" class="section-padding">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Our <span class="text-gradient">Menu</span></h2>
+        <p>Handcrafted with the finest ingredients and traditional recipes passed down through generations</p>
+      </div>
+
+      <div class="menu-filters fade-in">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="dosa">🫓 Dosas</button>
+        <button class="filter-btn" data-filter="side">🍛 Sides</button>
+        <button class="filter-btn" data-filter="beverage">☕ Beverages</button>
+        <button class="filter-btn" data-filter="special">⭐ Specials</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Menu items injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOOK TABLE ==================== -->
+  <section id="book-table" class="section-padding">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Book a <span class="text-gradient">Table</span></h2>
+        <p>Reserve your spot and enjoy a warm, authentic dining experience with family and friends</p>
+      </div>
+
+      <div class="booking-wrapper fade-in">
+        <div class="booking-info">
+          <h3>Why Dine With Us?</h3>
+          <p>Step into a warm ambience inspired by traditional South Indian homes. Our tables are set with care, our
+            food is made with love, and every visit feels like coming home.</p>
+          <div class="booking-features">
+            <div class="booking-feature">
+              <span class="feat-icon">🌿</span>
+              <div class="feat-text">
+                <h4>Fresh Ingredients</h4>
+                <p>Farm-to-table produce daily</p>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <span class="feat-icon">👨‍🍳</span>
+              <div class="feat-text">
+                <h4>Expert Chefs</h4>
+                <p>25+ years of culinary mastery</p>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <span class="feat-icon">🎵</span>
+              <div class="feat-text">
+                <h4>Cozy Ambience</h4>
+                <p>Soothing music &amp; warm lighting</p>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <span class="feat-icon">👨‍👩‍👧‍👦</span>
+              <div class="feat-text">
+                <h4>Family Friendly</h4>
+                <p>Kids menu &amp; high chairs available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookName">Your Name</label>
+                <input type="text" id="bookName" placeholder="Enter your name" required />
+                <span class="error-msg">Please enter your name</span>
+              </div>
+              <div class="form-group">
+                <label for="bookPhone">Phone Number</label>
+                <input type="tel" id="bookPhone" placeholder="10-digit number" required />
+                <span class="error-msg">Enter a valid 10-digit phone number</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bookDate">Date</label>
+                <input type="date" id="bookDate" required />
+                <span class="error-msg">Please select a date</span>
+              </div>
+              <div class="form-group">
+                <label for="bookTime">Preferred Time</label>
+                <select id="bookTime" required>
+                  <option value="" disabled selected>Select time</option>
+                  <option value="07:00 AM">7:00 AM — Breakfast</option>
+                  <option value="08:00 AM">8:00 AM — Breakfast</option>
+                  <option value="09:00 AM">9:00 AM — Breakfast</option>
+                  <option value="10:00 AM">10:00 AM — Brunch</option>
+                  <option value="11:00 AM">11:00 AM — Brunch</option>
+                  <option value="12:00 PM">12:00 PM — Lunch</option>
+                  <option value="01:00 PM">1:00 PM — Lunch</option>
+                  <option value="02:00 PM">2:00 PM — Lunch</option>
+                  <option value="06:00 PM">6:00 PM — Dinner</option>
+                  <option value="07:00 PM">7:00 PM — Dinner</option>
+                  <option value="08:00 PM">8:00 PM — Dinner</option>
+                  <option value="09:00 PM">9:00 PM — Dinner</option>
+                </select>
+                <span class="error-msg">Please select a time</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bookGuests">Number of Guests</label>
+              <select id="bookGuests" required>
+                <option value="" disabled selected>Select guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6">6 People</option>
+                <option value="7-8">7–8 People</option>
+                <option value="9-10">9–10 People (Large Group)</option>
+                <option value="10+">10+ People (Call Us)</option>
+              </select>
+              <span class="error-msg">Please select number of guests</span>
+            </div>
+            <div class="form-group">
+              <label for="bookNotes">Special Requests (Optional)</label>
+              <textarea id="bookNotes" rows="3"
+                placeholder="Birthday celebration, high chair, wheelchair access..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">📅 Confirm Reservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>About <span class="text-gradient">Us</span></h2>
+        <p>Our story, our passion, and the love that goes into every dosa</p>
+      </div>
+
+      <div class="about-grid fade-in">
+        <div class="about-story">
+          <h3>🫓 The Dosa House Story</h3>
+          <p>What started as a humble street-side tava in 1998 has grown into a beloved neighborhood institution. Our
+            founder, inspired by his grandmother's recipes from a small village in Karnataka, brought the authentic
+            flavors of South India to every plate.</p>
+          <p>Every dosa at Dosa House is made from rice batter fermented overnight for that perfect crisp and tang. Our
+            chutneys are ground fresh every morning, and our sambar simmers with hand-picked spices. It's not just food
+            — it's tradition.</p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-num">25+</div>
+              <div class="stat-label">Years of Legacy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">50K+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">Dosa Varieties</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <div class="contact-card">
+            <div class="card-icon">📍</div>
+            <div>
+              <h4>Visit Us</h4>
+              <p>42, MG Road, Near Central Park,<br />Bengaluru, Karnataka 560001</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="card-icon">📞</div>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210<br />+91 80 2345 6789</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="card-icon">🕐</div>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Mon – Sat: 7:00 AM – 10:00 PM<br />Sunday: 7:30 AM – 9:30 PM</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="card-icon">📧</div>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@dosadelight.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CART SIDEBAR ==================== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected by JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="total-price" id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary checkout-btn" id="checkoutBtn">🛍️ Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛍️ Checkout</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close Modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label for="orderName">Full Name</label>
+            <input type="text" id="orderName" placeholder="Your name" required />
+            <span class="error-msg">Please enter your name</span>
+          </div>
+          <div class="form-group">
+            <label for="orderPhone">Phone Number</label>
+            <input type="tel" id="orderPhone" placeholder="10-digit number" required />
+            <span class="error-msg">Enter a valid 10-digit phone number</span>
+          </div>
+          <div class="form-group">
+            <label for="orderAddress">Delivery Address</label>
+            <textarea id="orderAddress" rows="3" placeholder="Full address with landmark" required></textarea>
+            <span class="error-msg">Please enter your delivery address</span>
+          </div>
+          <div class="form-group">
+            <label for="orderPayment">Payment Mode</label>
+            <select id="orderPayment" required>
+              <option value="" disabled selected>Select payment</option>
+              <option value="cod">💵 Cash on Delivery</option>
+              <option value="upi">📱 UPI / Google Pay</option>
+              <option value="card">💳 Card on Delivery</option>
+            </select>
+            <span class="error-msg">Please select a payment method</span>
+          </div>
+          <div class="cart-total" style="margin-bottom: 16px;">
+            <span>Order Total</span>
+            <span class="total-price" id="modalTotal">₹0</span>
+          </div>
+          <button type="submit" class="btn btn-primary submit-btn">✅ Place Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast toast-success" id="toast">
+    <span class="toast-icon" id="toastIcon">✅</span>
+    <div class="toast-content">
+      <h4 id="toastTitle">Success!</h4>
+      <p id="toastMsg">Your action was completed.</p>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">🫓</span>
+            Dosa House
+          </a>
+          <p>Bringing the authentic taste of South India to your plate since 1998. Every dosa is a labor of love.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Facebook">👍</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#menu">Our Menu</a>
+          <a href="#book-table">Book a Table</a>
+          <a href="#about">About Us</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+        <div class="footer-col">
+          <h4>Opening Hours</h4>
+          <ul class="footer-hours">
+            <li><span>Mon – Fri</span><span>7 AM – 10 PM</span></li>
+            <li><span>Saturday</span><span>7 AM – 10 PM</span></li>
+            <li><span>Sunday</span><span>7:30 AM – 9:30 PM</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Dosa House. Made with <span class="heart">❤️</span> in Bengaluru</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
